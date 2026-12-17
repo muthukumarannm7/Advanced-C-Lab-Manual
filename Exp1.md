@@ -15,13 +15,42 @@ Else
 6.	Return 0
  
 Program:
+```c
+#include <stdio.h>
 
-// Type your code here
+struct eligible
+{
+    int age;
+    char n[50];
+};
+
+int main()
+{
+    struct eligible e;
+
+    printf("Enter the age: ");
+    scanf("%d", &e.age);
+
+    printf("Enter the name: ");
+    scanf("%s", e.n);
+
+    printf("\nName: %s\n", e.n);
+    printf("Age: %d\n", e.age);
+
+    if (e.age <= 6)
+        printf("Vaccine Eligibility: No\n");
+    else
+        printf("Vaccine Eligibility: Yes\n");
+
+    return 0;
+}
+```
 
 
 Output:
 
-// paste the output screenshot
+<img width="1362" height="667" alt="image" src="https://github.com/user-attachments/assets/6699b27e-0da2-4408-88c4-8ad16e93c2c8" />
+
 
 
 Result:
