@@ -1,6 +1,8 @@
 EXP NO:6 C PROGRAM PRINT THE LOWERCASE ENGLISH WORD CORRESPONDING TO THE NUMBER
+
 Aim:
 To write a C program print the lowercase English word corresponding to the number
+
 Algorithm:
 1.	Start
 - Initialize an integer variable n.
@@ -15,8 +17,61 @@ Algorithm:
 4.	Exit the program.
  
 Program:
+```c
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    switch (n)
+    {
+        case 5:
+            printf("seventy one");
+            break;
+
+        case 6:
+            printf("seventy two");
+            break;
+
+        case 7:
+            printf("seventy three");
+            break;
+
+        case 8:
+            printf("seventy four");
+            break;
+
+        case 9:
+            printf("seventy five");
+            break;
+
+        case 10:
+            printf("seventy six");
+            break;
+
+        case 11:
+            printf("seventy seven");
+            break;
+
+        case 12:
+            printf("seventy eight");
+            break;
+
+        case 13:
+            printf("seventy nine");
+            break;
+
+        default:
+            printf("Greater than 13");
+    }
+
+    return 0;
+}
+```
 
 
 
@@ -24,19 +79,22 @@ Program:
 Output:
 
 
-//paste your output here
 
+<img width="1850" height="690" alt="image" src="https://github.com/user-attachments/assets/4b0a11a6-363f-4323-a817-eeccdb590f72" />
 
 
 
 
 
 Result:
+
 Thus, the program is verified successfully
  
 EXP NO:7 C PROGRAM TO PRINT TEN SPACE-SEPARATED INTEGERS     IN A SINGLE  LINE DENOTING THE FREQUENCY OF EACH DIGIT FROM 0 TO 3 .
+
 Aim:
 To write a C program to print ten space-separated integers in a single line denoting the frequency of each digit from 0 to 3.
+
 Algorithm:
 1.	Start
 2.	Declare char array a[50] outer loop for each digit from 0 to 3
@@ -46,8 +104,35 @@ Algorithm:
 6.	End
  
 Program:
+```c
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    char a[50];
+    int i, j, c;
+
+    printf("Enter the numbers: ");
+    scanf("%s", a);
+
+    for (i = 0; i <= 3; i++)
+    {
+        c = 0;
+
+        for (j = 0; a[j] != '\0'; j++)
+        {
+            if (a[j] == i + '0')
+            {
+                c++;
+            }
+        }
+
+        printf("%d ", c);
+    }
+
+    return 0;
+}
+```
 
 
 
@@ -55,7 +140,8 @@ Program:
 Output:
 
 
-//paste your output here
+
+<img width="1755" height="728" alt="image" src="https://github.com/user-attachments/assets/cd534c63-cd85-431d-8faa-e82358be2d9f" />
 
 
 
@@ -63,9 +149,11 @@ Output:
 
 
 Result:
+
 Thus, the program is verified successfully
 
 EXP NO:8 C PROGRAM TO PRINT ALL OF ITS PERMUTATIONS IN STRICT LEXICOGRAPHICAL ORDER.
+
 Aim:
 To write a C program to print all of its permutations in strict lexicographical order.
 
@@ -83,8 +171,83 @@ Free the memory allocated for each string in s Free the memory allocated for s
 7.	End
  
 Program:
+```c
+#include <stdio.h>
+#include <string.h>
 
-//type your code here
+void swap(char *a, char *b)
+{
+    char temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+void sort(char str[], int n)
+{
+    int i, j;
+
+    for (i = 0; i < n - 1; i++)
+    {
+        for (j = i + 1; j < n; j++)
+        {
+            if (str[i] > str[j])
+            {
+                swap(&str[i], &str[j]);
+            }
+        }
+    }
+}
+
+int nextPermutation(char str[], int n)
+{
+    int i, j;
+
+    i = n - 2;
+
+    while (i >= 0 && str[i] >= str[i + 1])
+        i--;
+
+    if (i < 0)
+        return 0;
+
+    j = n - 1;
+
+    while (str[j] <= str[i])
+        j--;
+
+    swap(&str[i], &str[j]);
+
+    for (i = i + 1, j = n - 1; i < j; i++, j--)
+    {
+        swap(&str[i], &str[j]);
+    }
+
+    return 1;
+}
+
+int main()
+{
+    char str[50];
+    int n;
+
+    printf("Enter the string: ");
+    scanf("%s", str);
+
+    n = strlen(str);
+
+    sort(str, n);
+
+    printf("Permutations in lexicographical order:\n");
+
+    do
+    {
+        printf("%s\n", str);
+    }
+    while (nextPermutation(str, n));
+
+    return 0;
+}
+```
 
 
 
@@ -92,7 +255,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="1701" height="687" alt="image" src="https://github.com/user-attachments/assets/a42d5ff1-275a-48b8-a28b-0cef4ae69c09" />
+
 
 
 
@@ -100,12 +264,15 @@ Output:
 
 
 Result:
+
 Thus, the program is verified successfully
  
 EXP NO:9 C PROGRAM PRINT A PATTERN OF NUMBERS FROM 1 TO N AS
 SHOWN BELOW.
+
 Aim:
 To write a C program to print a pattern of numbers from 1 to n as shown below.
+
 Algorithm:
 1.	Start
 2.	Declare integer variables n, i, j, min
@@ -116,16 +283,49 @@ Algorithm:
 7.	End
  
 Program:
+```c
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    int n, i, j, min, len;
 
+    printf("Enter the value of n: ");
+    scanf("%d", &n);
 
+    len = n * 2 - 1;
 
+    for (i = 0; i < len; i++)
+    {
+        for (j = 0; j < len; j++)
+        {
+            min = i;
+
+            if (j < min)
+                min = j;
+
+            if (len - 1 - i < min)
+                min = len - 1 - i;
+
+            if (len - 1 - j < min)
+                min = len - 1 - j;
+
+            printf("%d ", n - min);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+
+```
 
 Output:
 
 
-//paste your output here
+<img width="1695" height="683" alt="image" src="https://github.com/user-attachments/assets/dcc9d031-76e4-4d22-8cde-54e4096a1235" />
+
 
 
 
@@ -133,6 +333,7 @@ Output:
 
 
 Result:
+
 Thus, the program is verified successfully
 
 EXP NO:10 C PROGRAM TO FIND A SQUARE  OF NUMBER USING FUNCTION WITHOUT ARGUMENTS WITH RETURN TYPE
@@ -155,8 +356,30 @@ o	Call the square() function and display the result.
 5.	End.
 
 Program:
+```c
+#include <stdio.h>
 
-//type your code here
+int square()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    return n * n;
+}
+
+int main()
+{
+    int result;
+
+    result = square();
+
+    printf("Square = %d", result);
+
+    return 0;
+}
+```
 
 
 
@@ -164,7 +387,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="1477" height="683" alt="image" src="https://github.com/user-attachments/assets/a1d02eeb-94a0-4ecd-b423-e29d57ce1a4e" />
+
 
 
 
@@ -172,6 +396,7 @@ Output:
 
 
 Result:
+
 Thus, the program is verified successfully
 
 
